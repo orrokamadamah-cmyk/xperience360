@@ -592,16 +592,6 @@ summary:focus-visible {
   outline: 3px solid #4b9f78;
   outline-offset: 4px;
 }
-dialog {
-  padding: 0;
-  border: 0;
-  width: 96vw;
-  height: 91vh;
-  background: #152d28;
-}
-dialog::backdrop {
-  background: #000a;
-}
 @media (max-width: 900px) {
   nav {
     display: none;

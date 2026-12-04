@@ -1,18 +1,9 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
 import CostCalculator from "./CostCalculator.jsx";
 import "./site.css";
 
 function LandingPage() {
-  const dialog = useRef(null);
-  const [visited, setVisited] = useState(false);
-
-  function openTour(event) {
-    event.preventDefault();
-    setVisited(true);
-    dialog.current.showModal();
-  }
-
   return (
     <>
       <header>
@@ -57,7 +48,7 @@ function LandingPage() {
               app to download.
             </p>
             <div className="actions">
-              <a className="btn" href="#demo" onClick={openTour}>
+              <a className="btn" href="./tour.html">
                 ▷ Explore sample tour
               </a>
               <a className="textlink" href="#calc">
@@ -72,8 +63,7 @@ function LandingPage() {
           </div>
           <a
             className="cover"
-            href="#demo"
-            onClick={openTour}
+            href="./tour.html"
             aria-label="Explore the six-room Langdon apartment sample tour"
           >
             <img
@@ -478,8 +468,7 @@ function LandingPage() {
             <a
               className="btn ghost"
               style={{ color: "#fff", borderColor: "#fff" }}
-              href="#demo"
-              onClick={openTour}
+              href="./tour.html"
             >
               Explore sample tour
             </a>
@@ -495,31 +484,6 @@ function LandingPage() {
           Enquire
         </a>
       </div>
-      <dialog ref={dialog} id="demo" aria-label="Sample apartment tour">
-        <button
-          onClick={() => dialog.current.close()}
-          id="dismiss"
-          style={{
-            height: "42px",
-            width: "100%",
-            background: "#152d28",
-            color: "#fff",
-            border: "0",
-            cursor: "pointer",
-          }}
-        >
-          Close sample tour
-        </button>
-        {visited && (
-          <iframe
-            src="./tour.html"
-            title="The Langdon sample tour"
-            allowFullScreen
-            allow="accelerometer; gyroscope; fullscreen"
-            style={{ width: "100%", height: "calc(100% - 48px)", border: "0" }}
-          ></iframe>
-        )}
-      </dialog>
     </>
   );
 }

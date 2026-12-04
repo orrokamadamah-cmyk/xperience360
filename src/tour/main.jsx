@@ -16,9 +16,9 @@ function ApartmentTour() {
 
       <header className="top">
         <div className="brand">
-          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path d="M4 8 25 3l5 21M5 13l16-4 4 16M6 18l11-3 3 11" stroke="currentColor" strokeWidth="1.5"/>
-          </svg>
+          <a className="icon tour-back" href="./" aria-label="Back to Xperience360" title="Back to Xperience360">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+          </a>
           <div><div className="brand-name">The Langdon</div><div className="apartment">Apartment C.02</div></div>
         </div>
         <div className="header-actions">
