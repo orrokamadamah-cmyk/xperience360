@@ -1,0 +1,14 @@
+{
+  "name": "xperience360",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "scripts": {
+    "dev": "vite",
+    "https": "sh scripts/start-https.sh",
+    "build": "vite build"
+  },
+  "dependencies": { "react": "19.2.8", "react-dom": "19.2.8" },
+  "devDependencies": { "vite": "7.2.2" }
+}
