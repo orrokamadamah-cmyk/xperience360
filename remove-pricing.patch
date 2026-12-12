@@ -1,0 +1,229 @@
+diff --git a/README.md b/README.md
+index dd9213a..1023702 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # Xperience360
+ 
+-React and Vite landing page with pilot pricing, a cost-per-apartment calculator and the six-room Langdon tour.
++React and Vite landing page and the six-room Langdon tour.
+ 
+ ## Run on your phone
+ 
+@@ -34,5 +34,5 @@ Open the HTTPS URL, select **Explore sample tour**, tap **Use motion**, grant pe
+ 
+ `npm run dev` starts Vite with hot reload for desktop development. `npm run build` creates the landing page and tour in `dist/` for hosting on an HTTPS site. The twelve photos and previews are included in `public/photos/`.
+ 
+-Edit the landing page in `src/main.jsx`, pricing arithmetic in `src/CostCalculator.jsx`, and tour controls in `src/tour/`.
++Edit the landing page in `src/main.jsx` and tour controls in `src/tour/`.
+ # xperience360
+diff --git a/index.html b/index.html
+index ffccc30..9cf4162 100644
+--- a/index.html
++++ b/index.html
+@@ -7,7 +7,7 @@
+     <title>Xperience360 | 360° tours for off-plan apartments </title>
+     <meta
+       name="description"
+-      content="Turn one off-plan layout into a branded 360° tour your sales team can share with buyers anywhere. See the sample, compare pilot options and work out your cost per apartment."
++      content="Turn one off-plan layout into a branded 360° tour your sales team can share with buyers anywhere. See the sample tour and enquire about a pilot."
+     />
+   </head>
+   <body>
+diff --git a/src/CostCalculator.jsx b/src/CostCalculator.jsx
+deleted file mode 100644
+index e10cdd8..0000000
+--- a/src/CostCalculator.jsx
++++ /dev/null
+@@ -1,62 +0,0 @@
+-import React, { useState } from "react";
+-
+-export default function CostCalculator() {
+-  const [price, setPrice] = useState(950);
+-  const [units, setUnits] = useState(12);
+-  return (
+-    <section className="alt" id="calc">
+-      <div className="calc">
+-        <div>
+-          <p className="kicker">
+-            <i></i> Cost per apartment
+-          </p>
+-          <h2>
+-            One tour, <em>many homes.</em>
+-          </h2>
+-          <p style={{ color: "var(--muted)", fontSize: "18px" }}>
+-            The pilot price covers one layout, but the tour works for every
+-            apartment sharing that layout. Estimate what it costs per home.
+-          </p>
+-          <label htmlFor="opt">Pilot option</label>
+-          <select
+-            id="opt"
+-            value={price}
+-            onChange={(event) => setPrice(Number(event.target.value))}
+-          >
+-            <option value="300">Finished panoramas – £300</option>
+-            <option value="950">Furnished 3D model – £950</option>
+-            <option value="1500">Plans and finishes – from £1,500</option>
+-          </select>
+-          <label htmlFor="units">
+-            Apartments sharing the layout: <output id="uo">{units}</output>
+-          </label>
+-          <input
+-            id="units"
+-            type="range"
+-            min="1"
+-            max="60"
+-            value={units}
+-            onChange={(event) => setUnits(Number(event.target.value))}
+-          />
+-        </div>
+-        <div className="result">
+-          <div className="big" id="per">
+-            £{Math.round(price / units).toLocaleString("en-GB")}
+-          </div>
+-          <p>
+-            per apartment, based on <span id="ul">{units}</span> homes
+-          </p>
+-          <p style={{ marginTop: "20px" }}>
+-            <a className="btn light" href="https://tally.so/r/KplL4M">
+-              Get a fixed quote
+-            </a>
+-          </p>
+-        </div>
+-      </div>
+-      <p className="fine" style={{ marginTop: "22px" }}>
+-        Illustrative arithmetic only (price ÷ apartments). “Plans and finishes”
+-        starts from £1,500 and is quoted after we review your drawings.
+-      </p>
+-    </section>
+-  );
+-}
+diff --git a/src/main.jsx b/src/main.jsx
+index 0c58bd5..18fb5fb 100644
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -1,6 +1,5 @@
+ import React from "react";
+ import { createRoot } from "react-dom/client";
+-import CostCalculator from "./CostCalculator.jsx";
+ import "./site.css";
+ 
+ function LandingPage() {
+@@ -23,8 +22,6 @@ function LandingPage() {
+         <nav>
+           <a href="#why">Why 360°</a>
+           <a href="#how">How it works</a>
+-          <a href="#pricing">Pricing</a>
+-          <a href="#calc">Cost per unit</a>
+           <a href="#faq">FAQ</a>
+         </nav>
+         <a className="btn sm" href="https://tally.so/r/KplL4M">
+@@ -51,14 +48,13 @@ function LandingPage() {
+               <a className="btn" href="./tour.html">
+                 ▷ Explore sample tour
+               </a>
+-              <a className="textlink" href="#calc">
+-                Work out your cost per apartment
++              <a className="textlink" href="#how">
++                See how it works
+               </a>
+             </div>
+             <div className="trust">
+               <span>One link, works on mobile</span>
+               <span>Your branding</span>
+-              <span>Pilot from £300</span>
+             </div>
+           </div>
+           <a
+@@ -286,63 +282,6 @@ function LandingPage() {
+           </div>
+         </section>
+ 
+-        <section id="pricing">
+-          <div className="head">
+-            <p className="kicker">
+-              <i></i> Pilot pricing
+-            </p>
+-            <h2>
+-              Start with <em>one layout.</em>
+-            </h2>
+-            <p>
+-              Pick the option that matches the assets you already have. No
+-              assets? We build from your plans.
+-            </p>
+-          </div>
+-          <div className="grid g3">
+-            <article className="card price">
+-              <small>FINISHED PANORAMAS</small>
+-              <div className="amt">£300</div>
+-              <p>Best if you already have 360° images.</p>
+-              <ul>
+-                <li>Three finished 360° images</li>
+-                <li>Rooms connected into one tour</li>
+-                <li>Branded mobile link</li>
+-              </ul>
+-            </article>
+-            <article className="card price focus">
+-              <span className="pill">MOST POPULAR</span>
+-              <small>FURNISHED 3D MODEL</small>
+-              <div className="amt">£950</div>
+-              <p>Best if you have a usable furnished model.</p>
+-              <ul>
+-                <li>Three rendered viewpoints</li>
+-                <li>Branded mobile link</li>
+-                <li>One revision round</li>
+-                <li>12 months’ hosting</li>
+-              </ul>
+-            </article>
+-            <article className="card price">
+-              <small>PLANS AND FINISHES</small>
+-              <div className="amt">
+-                <sub>from</sub> £1,500
+-              </div>
+-              <p>Best if you only have drawings.</p>
+-              <ul>
+-                <li>We model and furnish from dimensioned plans</li>
+-                <li>Fixed quote after plan review</li>
+-                <li>Full branded tour</li>
+-              </ul>
+-            </article>
+-          </div>
+-          <p className="fine">
+-            Not sure which fits? Share your development link and we’ll recommend
+-            one.
+-          </p>
+-        </section>
+-
+-        <CostCalculator />
+-
+         <section>
+           <div className="head">
+             <p className="kicker">
+@@ -358,8 +297,7 @@ function LandingPage() {
+           </div>
+           <div className="grid g4 addons">
+             <div className="card">
+-              <b>More layouts</b>Roll out the same style across every unit type,
+-              with volume pricing.
++              <b>More layouts</b>Roll out the same style across every unit type.
+             </div>
+             <div className="card">
+               <b>Finish options</b>Let buyers compare specification choices,
+@@ -443,7 +381,7 @@ function LandingPage() {
+             <details>
+               <summary>What if I only want to test the idea?</summary>
+               <p>
+-                That’s what the pilot is for: one layout, a fixed price and a
++                That’s what the pilot is for: one layout and a
+                 real tour in front of real buyers before you commit to more.
+               </p>
+             </details>
+@@ -479,7 +417,7 @@ function LandingPage() {
+         Xperience360 <span>360° tours for off-plan apartments</span>
+       </footer>
+       <div className="sticky">
+-        <span>Pilot tours from £300</span>
++        <span>Ready to pilot one layout?</span>
+         <a className="btn light sm" href="https://tally.so/r/KplL4M">
+           Enquire
+         </a>

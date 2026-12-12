@@ -1,6 +1,6 @@
 # Xperience360
 
-React and Vite landing page with pilot pricing, a cost-per-apartment calculator and the six-room Langdon tour.
+React and Vite landing page and the six-room Langdon tour.
 
 ## Run on your phone
 
@@ -34,5 +34,5 @@ Open the HTTPS URL, select **Explore sample tour**, tap **Use motion**, grant pe
 
 `npm run dev` starts Vite with hot reload for desktop development. `npm run build` creates the landing page and tour in `dist/` for hosting on an HTTPS site. The twelve photos and previews are included in `public/photos/`.
 
-Edit the landing page in `src/main.jsx`, pricing arithmetic in `src/CostCalculator.jsx`, and tour controls in `src/tour/`.
+Edit the landing page in `src/main.jsx` and tour controls in `src/tour/`.
 # xperience360
