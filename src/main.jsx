@@ -1,6 +1,5 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import CostCalculator from "./CostCalculator.jsx";
 import "./site.css";
 
 function LandingPage() {
@@ -23,8 +22,6 @@ function LandingPage() {
         <nav>
           <a href="#why">Why 360°</a>
           <a href="#how">How it works</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#calc">Cost per unit</a>
           <a href="#faq">FAQ</a>
         </nav>
         <a className="btn sm" href="https://tally.so/r/KplL4M">
@@ -51,14 +48,13 @@ function LandingPage() {
               <a className="btn" href="./tour.html">
                 ▷ Explore sample tour
               </a>
-              <a className="textlink" href="#calc">
-                Work out your cost per apartment
+              <a className="textlink" href="#how">
+                See how it works
               </a>
             </div>
             <div className="trust">
               <span>One link, works on mobile</span>
               <span>Your branding</span>
-              <span>Pilot from £300</span>
             </div>
           </div>
           <a
@@ -286,63 +282,6 @@ function LandingPage() {
           </div>
         </section>
 
-        <section id="pricing">
-          <div className="head">
-            <p className="kicker">
-              <i></i> Pilot pricing
-            </p>
-            <h2>
-              Start with <em>one layout.</em>
-            </h2>
-            <p>
-              Pick the option that matches the assets you already have. No
-              assets? We build from your plans.
-            </p>
-          </div>
-          <div className="grid g3">
-            <article className="card price">
-              <small>FINISHED PANORAMAS</small>
-              <div className="amt">£300</div>
-              <p>Best if you already have 360° images.</p>
-              <ul>
-                <li>Three finished 360° images</li>
-                <li>Rooms connected into one tour</li>
-                <li>Branded mobile link</li>
-              </ul>
-            </article>
-            <article className="card price focus">
-              <span className="pill">MOST POPULAR</span>
-              <small>FURNISHED 3D MODEL</small>
-              <div className="amt">£950</div>
-              <p>Best if you have a usable furnished model.</p>
-              <ul>
-                <li>Three rendered viewpoints</li>
-                <li>Branded mobile link</li>
-                <li>One revision round</li>
-                <li>12 months’ hosting</li>
-              </ul>
-            </article>
-            <article className="card price">
-              <small>PLANS AND FINISHES</small>
-              <div className="amt">
-                <sub>from</sub> £1,500
-              </div>
-              <p>Best if you only have drawings.</p>
-              <ul>
-                <li>We model and furnish from dimensioned plans</li>
-                <li>Fixed quote after plan review</li>
-                <li>Full branded tour</li>
-              </ul>
-            </article>
-          </div>
-          <p className="fine">
-            Not sure which fits? Share your development link and we’ll recommend
-            one.
-          </p>
-        </section>
-
-        <CostCalculator />
-
         <section>
           <div className="head">
             <p className="kicker">
@@ -358,8 +297,7 @@ function LandingPage() {
           </div>
           <div className="grid g4 addons">
             <div className="card">
-              <b>More layouts</b>Roll out the same style across every unit type,
-              with volume pricing.
+              <b>More layouts</b>Roll out the same style across every unit type.
             </div>
             <div className="card">
               <b>Finish options</b>Let buyers compare specification choices,
@@ -443,7 +381,7 @@ function LandingPage() {
             <details>
               <summary>What if I only want to test the idea?</summary>
               <p>
-                That’s what the pilot is for: one layout, a fixed price and a
+                That’s what the pilot is for: one layout and a
                 real tour in front of real buyers before you commit to more.
               </p>
             </details>
@@ -479,7 +417,7 @@ function LandingPage() {
         Xperience360 <span>360° tours for off-plan apartments</span>
       </footer>
       <div className="sticky">
-        <span>Pilot tours from £300</span>
+        <span>Ready to pilot one layout?</span>
         <a className="btn light sm" href="https://tally.so/r/KplL4M">
           Enquire
         </a>
